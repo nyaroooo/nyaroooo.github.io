@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💿 who am i?</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Maple Mono', monospace;
+      color: #5b336e;
+      background: #fee3fb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .layout {
+      display: flex;
+      flex: 1;
+    }
+
+    /* side nvaigation */
+    .sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      padding: 50px 50px;
+      border-right: 2px solid #5b336e;
+    }
+
+    .pfp {
+      display: block;
+      width: 200px;
+      height: 200px;
+      border: 2px solid #111;
+      border-radius: 0px;
+      object-fit: cover;
+      background: #f2f2f2;
+      margin-bottom: 50px;
+    }
+
+    .sidebar nav a {
+      display: block;
+      font-size: 22px;
+      color: #5b336e;
+      text-decoration: none;
+      margin-bottom: 22px;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      text-decoration: underline;
+    }
+
+    /* main */
+    .main {
+      flex: 1;
+      padding: 50px 50px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section h1 {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 30px 0 10px;
+    }
+
+    .section h3 {
+      font-size: 24px;
+      font-weight: normal;
+      margin: 20px 0 6px;
+    }
+
+    .section p {
+      font-size: 18px;
+      line-height: 1;
+      margin-bottom: 16px;
+      max-width: 60ch;
+    }
+
+    .section a { color: #111; }
+
+    .section ul { list-style: none; }
+
+    .section ul li {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    /* sptfy embed */
+    .player {
+      padding: 0 40px 40px 300px;
+    }
+
+    .player iframe {
+      width: 100%;
+      height: 84px;
+      border: 2px solid #5b336e;
+      border-radius: 16px;
+      display: block;
+    }
+
+    /* mobile view */
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #111;
+        padding: 20px;
+      }
+
+      .pfp {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 20px;
+      }
+
+      .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .sidebar nav a {
+        margin-bottom: 0;
+        font-size: 18px;
+      }
+
+      .main {
+        padding: 24px 20px;
+      }
+
+      .section h1 { font-size: 28px; }
+      .section h2 { font-size: 22px; }
+
+      .player {
+        padding: 0 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- the main content -->
+  <div class="layout">
+
+    <aside class="sidebar">
+      <!-- pfp -->
+      <img class="pfp" src="src/pfp.png" alt="profile picture">
+
+      <nav>
+        <a href="#home" data-link="home">Home</a>
+        <a href="#about" data-link="about">About</a>
+        <a href="#milestones" data-link="milestones">Milestones</a>
+        <a href="#others" data-link="others">Others</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <section id="home" class="section">
+        <h1>Welcome</h1>
+		<p>yahallo~ my name is noelle, you can call noey :D</p>
+		<p>age: 22</p>
+		<p>gender: ♀️</p>
+		<p>pronouns: she/her</p>
+		<p>timezone: GMT+8</p>
+        <p>🍥技娘 | A2中文 | mostly english<br>
+		时尚 | 游戏 | STEM | arch linux btw.</p>
+      </section>
+
+      <section id="about" class="section">
+        <h1>About</h1>
+		<p>jack of all trades master of none, but better than a master of one!</p>
+        <p>i am a 4th year student currently studying industrial tech in a state college. to be honest,
+		i don't even know if i will survive or not, only time will tell ahaha</p>
+		
+		<p>i am the only child and i live with my grandparents. coding is not my forte BUT i am always
+		eager to learn new things and who knows what my path will take me.<p/>
+      </section>
+
+      <section id="milestones" class="section">
+        <h1>Milestones</h1>
+
+        <h2>2026</h2>
+        <h3>4th year undergraduate</h3>
+        <p>tba</p>
+
+        <h2>2023</h2>
+        <h3>senior high 2021-2023</h3>
+        <p>graduated from a well-known semi-private high school university, majoring in stem.</p>
+		
+		<h2>2021</h2>
+		<p>graduated from a public junior high school, majoring in info comms tech</p>
+
+      </section>
+      <section id="others" class="section">
+        <h1>Others</h1>
+        <ul>
+          <li><a href="https://github.com/nyaroooo">Github</a></li>
+          <li><a href="https://twitter.com/noelleiseepy4">Twitter</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- persistent sptfy -->
+  <div class="player">
+    <iframe
+      src="https://open.spotify.com/embed/track/2fsdfryyuSOtYbYFRqZpYf?utm_source=generator&theme=0&si=4e0f6b4632074989"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+      title="spotify embed">
+    </iframe>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const links = document.querySelectorAll('[data-link]');
+
+    function showSection() {
+      const id = location.hash.replace('#', '') || 'home';
+      const target = document.getElementById(id);
+      const valid = target && target.classList.contains('section') ? id : 'home';
+
+      sections.forEach(s => s.classList.toggle('active', s.id === valid));
+      links.forEach(l => l.classList.toggle('active', l.dataset.link === valid));
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', showSection);
+    showSection();
+  </script>
+</body>
+</html>
